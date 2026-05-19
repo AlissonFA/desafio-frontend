@@ -1,20 +1,22 @@
 .card {
   display: flex;
   justify-content: space-between;
-  background-color: #2e2d4e;
+  background-color: var(--color-card);
   margin: 0.625rem;
   padding: 0.625rem;
-  width: 25rem;
+  width: 40rem;
   border-radius: 0.625rem;
   max-width: 100%;
 
+  transition: 0.2s ease;
+
   & p {
-    color: #ffff;
-    font-weight: 700;
+    color: var(--color-text);
+    font-weight: 600;
   }
 
   & span {
-    font-weight: 500;
+    color: var(--color-span);
   }
 
   & .buttons {
@@ -28,6 +30,8 @@
       border: none;
       cursor: pointer;
 
+      transition: 0.2s ease;
+
       & img {
         width: 1.625rem;
         height: 1.625rem;
@@ -35,8 +39,14 @@
 
       &:hover {
         opacity: 0.5;
+        transform: scale(1.05);
       }
     }
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
   }
 }
 

@@ -1,38 +1,36 @@
 .container .filters {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  flex-direction: column;
 
-  gap: 0.75rem;
-  padding: 1.25rem;
+  gap: 1rem;
+  padding: 1.875rem;
   border-radius: 0.625rem;
 
-  background-color: #2e2d4e;
+  background-color: var(--color-card);
 
-  width: 60rem;
-  max-width: 90%;
+  width: 40rem;
+  max-width: 100%;
 
   margin-bottom: 1.25rem;
 
   & input,
   & select {
-    border: 1px solid #48456c;
-    border-radius: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 1.875rem;
     height: 2.5rem;
 
-    background-color: #363653;
+    background-color: var(--color-input);
 
-    color: #ffff;
+    color: var(--color-text);
+    font-size: 1rem;
 
     padding: 0.625rem;
-
     outline: none;
   }
 }
 
 @media (width <= 48em) {
   .container .filters {
-    grid-template-columns: 1fr;
-
     width: 25rem;
     max-width: 90%;
   }

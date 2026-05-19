@@ -62,7 +62,7 @@ function Home() {
     // Validação
     const name = inputName.current?.value.trim();
     const price = Number(inputPrice.current?.value);
-    const category = inputCategory.current?.value;
+    const category = inputCategory.current?.value.trim();
 
     if (!name || !category || price <= 0) {
       alert("Por favor, preencha todos os campos corretamente.");

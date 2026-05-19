@@ -6,10 +6,10 @@
   padding: 1.875rem;
   border-radius: 0.625rem;
 
-  background-color: #2e2d4e;
+  background-color: var(--color-card);
 
-  max-width: 50%;
-  width: 25rem;
+  max-width: 100%;
+  width: 40rem;
 
   margin-bottom: 1.25rem;
 
@@ -20,11 +20,11 @@
   }
 
   & input {
-    border: 1px solid #48456c;
+    border: 1px solid var(--color-border);
     border-radius: 1.875rem;
     height: 2.5rem;
-    background-color: #363653;
-    color: #ffff;
+    background-color: var(--color-input);
+    color: var(--color-text);
     font-size: 1rem;
     padding: 0.625rem;
     outline: none;
@@ -32,7 +32,7 @@
 
   & button {
     border-radius: 1.875rem;
-    background-color: #8b8ae1;
+    background-color: var(--color-primary);
     height: 2.5rem;
     border: none;
     font-weight: bold;

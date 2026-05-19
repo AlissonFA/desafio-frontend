@@ -20,13 +20,6 @@
       "price": 1200,
       "category": "Móveis",
       "status": "inactive"
-    },
-    {
-      "name": "Headset Gamer",
-      "price": 129.99,
-      "category": "Áudio",
-      "status": "active",
-      "id": "My10DAz4Duo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
