@@ -45,3 +45,9 @@
     }
   }
 }
+
+@media (width <= 48em) {
+  .container form {
+    max-width: 90%;
+  }
+}
