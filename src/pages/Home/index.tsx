@@ -134,11 +134,18 @@ function Home() {
     setEditingProductId(product.id);
   }
 
+  function normalizeText(text: string) {
+    return text
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
   // Filtro
   const filteredProducts = products.filter((product) => {
     const matchesCategory =
       categoryFilter === "" ||
-      product.category.toLowerCase().includes(categoryFilter.toLowerCase());
+      normalizeText(product.category).includes(normalizeText(categoryFilter));
 
     const matchesStatus =
       statusFilter === "" || product.status === statusFilter;
