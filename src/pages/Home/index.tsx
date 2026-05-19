@@ -230,38 +230,38 @@ function Home() {
         <p className="feedback feedback-success">{successMessage}</p>
       )}
 
-      {filteredProducts.map((product) => (
-        <div key={product.id} className="card">
-          <div>
-            <p>
-              Nome: <span>{product.name}</span>
-            </p>
-            <p>
-              Valor: <span>{product.price}</span>
-            </p>
-            <p>
-              Categoria: <span>{product.category}</span>
-            </p>
-          </div>
-
-          <div className="buttons">
+      <div className="products-list">
+        {filteredProducts.map((product) => (
+          <div key={product.id} className="card">
             <div>
-              <button
-                type="button"
-                onClick={() => selectProductToEdit(product)}
-              >
-                <img src={Edit} alt="Editar" />
-              </button>
+              <p>
+                Nome: <span>{product.name}</span>
+              </p>
+              <p>
+                Valor: <span>{product.price}</span>
+              </p>
+              <p>
+                Categoria: <span>{product.category}</span>
+              </p>
             </div>
-
-            <div>
-              <button type="button" onClick={() => deleteProduct(product.id)}>
-                <img src={Trash} alt="Excluir" />
-              </button>
+            <div className="buttons">
+              <div>
+                <button
+                  type="button"
+                  onClick={() => selectProductToEdit(product)}
+                >
+                  <img src={Edit} alt="Editar" />
+                </button>
+              </div>
+              <div>
+                <button type="button" onClick={() => deleteProduct(product.id)}>
+                  <img src={Trash} alt="Excluir" />
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }
