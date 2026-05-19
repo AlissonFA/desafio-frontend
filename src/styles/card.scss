@@ -6,6 +6,7 @@
   padding: 0.625rem;
   width: 25rem;
   border-radius: 0.625rem;
+  max-width: 100%;
 
   & p {
     color: #ffff;
@@ -36,5 +37,11 @@
         opacity: 0.5;
       }
     }
+  }
+}
+
+@media (width <= 48em) {
+  .card {
+    max-width: 90%;
   }
 }
