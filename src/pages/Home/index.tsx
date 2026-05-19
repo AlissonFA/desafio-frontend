@@ -3,7 +3,7 @@ import "./styles.scss";
 import Trash from "../../assets/icons/trash.svg";
 import Edit from "../../assets/icons/edit.svg";
 
-type Product = {
+export type Product = {
   id: string;
   name: string;
   price: number;
@@ -19,13 +19,13 @@ function Home() {
   const inputPrice = useRef<HTMLInputElement>(null);
   const inputCategory = useRef<HTMLInputElement>(null);
 
-  // Filtro
+  // Filtro.
   const [categoryFilter, setCategoryFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [minPriceFilter, setMinPriceFilter] = useState("");
   const [maxPriceFilter, setMaxPriceFilter] = useState("");
 
-  // Feedback
+  // Feedback.
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
