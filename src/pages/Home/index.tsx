@@ -19,18 +19,37 @@ function Home() {
   const inputPrice = useRef<HTMLInputElement>(null);
   const inputCategory = useRef<HTMLInputElement>(null);
 
+  // Filtro
   const [categoryFilter, setCategoryFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [minPriceFilter, setMinPriceFilter] = useState("");
   const [maxPriceFilter, setMaxPriceFilter] = useState("");
 
+  // Feedback
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
+
   // Busca os produtos da API.
   async function fetchProducts() {
-    const response = await fetch("http://localhost:3000/products");
+    try {
+      setIsLoading(true);
+      setErrorMessage("");
 
-    const data = await response.json();
+      const response = await fetch("http://localhost:3000/products");
 
-    setProducts(data);
+      if (!response.ok) {
+        throw new Error("Erro ao buscar produtos.");
+      }
+
+      const data = await response.json();
+
+      setProducts(data);
+    } catch {
+      setErrorMessage("Não foi possível carregar os produtos.");
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   // Executa a busca ao carregar a página.
@@ -84,6 +103,12 @@ function Home() {
     inputName.current!.value = "";
     inputPrice.current!.value = "";
     inputCategory.current!.value = "";
+
+    setSuccessMessage(
+      editingProductId
+        ? "Produto atualizado com sucesso!"
+        : "Produto cadastrado com sucesso!",
+    );
   }
 
   // Exclui um produto pelo id.
@@ -93,6 +118,8 @@ function Home() {
     });
 
     await fetchProducts();
+
+    setSuccessMessage("Produto excluído com sucesso!");
   }
 
   // Estado que armazena o ID do produto selecionado.
@@ -185,6 +212,16 @@ function Home() {
           <option value="inactive">Inativo</option>
         </select>
       </section>
+
+      {isLoading && <p className="feedback">Carregando produtos...</p>}
+
+      {errorMessage && (
+        <p className="feedback feedback-error">{errorMessage}</p>
+      )}
+
+      {successMessage && (
+        <p className="feedback feedback-success">{successMessage}</p>
+      )}
 
       {filteredProducts.map((product) => (
         <div key={product.id} className="card">
