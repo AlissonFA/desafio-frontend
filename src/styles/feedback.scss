@@ -1,16 +1,18 @@
-.feedback {
-  color: #ffffff;
-  font-weight: 600;
-  margin-bottom: 1rem;
-  background-color: var(--color-card);
-  padding: 1rem;
-  border-radius: 999px;
-}
+.feedback-area {
+  & .feedback {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    background-color: var(--color-card);
+    padding: 1rem;
+    border-radius: 999px;
+  }
 
-.feedback-error {
-  color: #ff6b6b;
-}
+  & .feedback-error {
+    color: #ff6b6b;
+  }
 
-.feedback-success {
-  color: #7ee787;
+  & .feedback-success {
+    color: #7ee787;
+  }
 }

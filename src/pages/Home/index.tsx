@@ -189,6 +189,7 @@ function Home() {
       </form>
 
       <section className="filters">
+        <h1>Filtros</h1>
         <input
           type="text"
           placeholder="Filtrar por categoria"
@@ -220,15 +221,17 @@ function Home() {
         </select>
       </section>
 
-      {isLoading && <p className="feedback">Carregando produtos...</p>}
+      <div className="feedback-area">
+        {isLoading && <p className="feedback">Carregando produtos...</p>}
 
-      {errorMessage && (
-        <p className="feedback feedback-error">{errorMessage}</p>
-      )}
+        {errorMessage && (
+          <p className="feedback feedback-error">{errorMessage}</p>
+        )}
 
-      {successMessage && (
-        <p className="feedback feedback-success">{successMessage}</p>
-      )}
+        {successMessage && (
+          <p className="feedback feedback-success">{successMessage}</p>
+        )}
+      </div>
 
       <div className="products-list">
         {filteredProducts.map((product) => (

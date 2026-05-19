@@ -30,3 +30,9 @@ input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   appearance: none;
 }
+
+& h1 {
+    color: #ffff;
+    font-size: 1.75rem;
+    text-align: center;
+  }

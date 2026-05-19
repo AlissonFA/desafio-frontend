@@ -1,6 +1,42 @@
 .container {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-areas:
+    "form filters"
+    "feedback feedback"
+    "products products";
+
   align-items: center;
-  padding-top: 6.25rem;
+  gap: 2rem;
+  padding: 6.25rem;
+
+  & form {
+    grid-area: form;
+    height: 100%;
+  }
+
+  & .filters {
+    grid-area: filters;
+    height: 100%;
+  }
+
+  & .feedback-area {
+    grid-area: feedback;
+    text-align: center;
+  }
+
+  & .products-list {
+    grid-area: products;
+    justify-self: center;
+  }
+}
+
+@media (width <= 48em) {
+  .container {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    padding-top: 1rem;
+    gap: 0;
+  }
 }
