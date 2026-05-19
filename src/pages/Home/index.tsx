@@ -3,12 +3,12 @@ import "./styles.scss";
 import Trash from "../../assets/icons/trash.svg";
 
 type Product = {
-  id: string
-  name: string
-  price: number
-  category: string
-  status: string
-}
+  id: string;
+  name: string;
+  price: number;
+  category: string;
+  status: string;
+};
 
 function Home() {
   // Estado que armazena os produtos.
@@ -29,7 +29,7 @@ function Home() {
 
   // Executa a busca ao carregar a página.
   useEffect(() => {
-    fetchProducts();
+    void fetchProducts();
   }, []);
 
   // Cria um novo produto.
@@ -50,13 +50,20 @@ function Home() {
       body: JSON.stringify(newProduct),
     });
 
+    await fetchProducts();
+
+    inputName.current!.value = "";
+    inputPrice.current!.value = "";
+    inputCategory.current!.value = "";
+  }
+
+  // Exclui um produto pelo id.
+  async function deleteProduct(id: string) {
+    await fetch(`http://localhost:3000/products/${id}`, {
+      method: "DELETE",
+    });
+
     await fetchProducts()
-
-    inputName.current!.value = ""
-    inputPrice.current!.value = ""
-    inputCategory.current!.value = ""
-
-    console.log(newProduct);
   }
 
   return (
@@ -100,7 +107,7 @@ function Home() {
             </p>
           </div>
 
-          <button>
+          <button type="button" onClick={() => deleteProduct(product.id)}>
             <img src={Trash} alt="Excluir" />
           </button>
         </div>

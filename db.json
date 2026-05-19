@@ -35,5 +35,6 @@
       "category": "Móveis",
       "status": "inactive"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
