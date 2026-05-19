@@ -2,46 +2,88 @@ import { useEffect, useState, useRef } from "react";
 import "./styles.scss";
 import Trash from "../../assets/icons/trash.svg";
 
+type Product = {
+  id: string
+  name: string
+  price: number
+  category: string
+  status: string
+}
+
 function Home() {
-  const [products, setProducts] = useState([]);
+  // Estado que armazena os produtos.
+  const [products, setProducts] = useState<Product[]>([]);
 
-  const inputName = useRef<HTMLInputElement>(null)
-  const inputPrice = useRef<HTMLInputElement>(null)
-  const inputCategory = useRef<HTMLInputElement>(null)
+  const inputName = useRef<HTMLInputElement>(null);
+  const inputPrice = useRef<HTMLInputElement>(null);
+  const inputCategory = useRef<HTMLInputElement>(null);
 
+  // Busca os produtos da API.
+  async function fetchProducts() {
+    const response = await fetch("http://localhost:3000/products");
+
+    const data = await response.json();
+
+    setProducts(data);
+  }
+
+  // Executa a busca ao carregar a página.
   useEffect(() => {
-    async function fetchProducts() {
-      const response = await fetch('http://localhost:3000/products')
+    fetchProducts();
+  }, []);
 
-      const data = await response.json()
-
-      setProducts(data)
-    }
-
-    fetchProducts()
-  }, [])
-
-  console.log(products)
-
+  // Cria um novo produto.
   async function createProduct() {
     const newProduct = {
       name: inputName.current?.value,
       price: Number(inputPrice.current?.value),
       category: inputCategory.current?.value,
-      status: `active`
-    }
+      status: "active",
+    };
 
-    console.log(newProduct)
+    // Envia o novo produto para a API.
+    await fetch("http://localhost:3000/products", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(newProduct),
+    });
+
+    await fetchProducts()
+
+    inputName.current!.value = ""
+    inputPrice.current!.value = ""
+    inputCategory.current!.value = ""
+
+    console.log(newProduct);
   }
 
   return (
     <div className="container">
       <form>
         <h1>Cadastro de Produtos</h1>
-        <input name="name" type="text" placeholder="Nome do produto" ref={inputName} />
-        <input name="price" type="number" placeholder="Valor do produto" ref={inputPrice} />
-        <input name="category" type="text" placeholder="Categoria do produto" ref={inputCategory} />
-        <button type="button" onClick={createProduct}>Cadastrar</button>
+        <input
+          name="name"
+          type="text"
+          placeholder="Nome do produto"
+          ref={inputName}
+        />
+        <input
+          name="price"
+          type="number"
+          placeholder="Valor do produto"
+          ref={inputPrice}
+        />
+        <input
+          name="category"
+          type="text"
+          placeholder="Categoria do produto"
+          ref={inputCategory}
+        />
+        <button type="button" onClick={createProduct}>
+          Cadastrar
+        </button>
       </form>
 
       {products.map((product) => (
