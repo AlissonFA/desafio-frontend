@@ -1,0 +1,39 @@
+.container .filters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: 0.625rem;
+
+  background-color: #2e2d4e;
+
+  width: 60rem;
+  max-width: 90%;
+
+  margin-bottom: 1.25rem;
+
+  & input,
+  & select {
+    border: 1px solid #48456c;
+    border-radius: 0.75rem;
+    height: 2.5rem;
+
+    background-color: #363653;
+
+    color: #ffff;
+
+    padding: 0.625rem;
+
+    outline: none;
+  }
+}
+
+@media (width <= 48em) {
+  .container .filters {
+    grid-template-columns: 1fr;
+
+    width: 25rem;
+    max-width: 90%;
+  }
+}

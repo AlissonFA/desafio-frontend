@@ -19,6 +19,11 @@ function Home() {
   const inputPrice = useRef<HTMLInputElement>(null);
   const inputCategory = useRef<HTMLInputElement>(null);
 
+  const [categoryFilter, setCategoryFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
+  const [minPriceFilter, setMinPriceFilter] = useState("");
+  const [maxPriceFilter, setMaxPriceFilter] = useState("");
+
   // Busca os produtos da API.
   async function fetchProducts() {
     const response = await fetch("http://localhost:3000/products");
@@ -92,6 +97,26 @@ function Home() {
     setEditingProductId(product.id);
   }
 
+  // Filtro
+  const filteredProducts = products.filter((product) => {
+    const matchesCategory =
+      categoryFilter === "" ||
+      product.category.toLowerCase().includes(categoryFilter.toLowerCase());
+
+    const matchesStatus =
+      statusFilter === "" || product.status === statusFilter;
+
+    const matchesMinPrice =
+      minPriceFilter === "" || product.price >= Number(minPriceFilter);
+
+    const matchesMaxPrice =
+      maxPriceFilter === "" || product.price <= Number(maxPriceFilter);
+
+    return (
+      matchesCategory && matchesStatus && matchesMinPrice && matchesMaxPrice
+    );
+  });
+
   return (
     <div className="container">
       <form>
@@ -119,7 +144,39 @@ function Home() {
         </button>
       </form>
 
-      {products.map((product) => (
+      <section className="filters">
+        <input
+          type="text"
+          placeholder="Filtrar por categoria"
+          value={categoryFilter}
+          onChange={(event) => setCategoryFilter(event.target.value)}
+        />
+
+        <input
+          type="number"
+          placeholder="Preço mínimo"
+          value={minPriceFilter}
+          onChange={(event) => setMinPriceFilter(event.target.value)}
+        />
+
+        <input
+          type="number"
+          placeholder="Preço máximo"
+          value={maxPriceFilter}
+          onChange={(event) => setMaxPriceFilter(event.target.value)}
+        />
+
+        <select
+          value={statusFilter}
+          onChange={(event) => setStatusFilter(event.target.value)}
+        >
+          <option value="">Todos os status</option>
+          <option value="active">Ativo</option>
+          <option value="inactive">Inativo</option>
+        </select>
+      </section>
+
+      {filteredProducts.map((product) => (
         <div key={product.id} className="card">
           <div>
             <p>
@@ -135,7 +192,10 @@ function Home() {
 
           <div className="buttons">
             <div>
-              <button type="button" onClick={() => selectProductToEdit(product)}>
+              <button
+                type="button"
+                onClick={() => selectProductToEdit(product)}
+              >
                 <img src={Edit} alt="Editar" />
               </button>
             </div>
