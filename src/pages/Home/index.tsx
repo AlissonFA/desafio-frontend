@@ -40,10 +40,20 @@ function Home() {
 
   // Cria ou atualiza um novo produto.
   async function createProduct() {
+    // Validação
+    const name = inputName.current?.value.trim();
+    const price = Number(inputPrice.current?.value);
+    const category = inputCategory.current?.value;
+
+    if (!name || !category || price <= 0) {
+      alert("Por favor, preencha todos os campos corretamente.");
+      return;
+    }
+
     const newProduct = {
-      name: inputName.current?.value,
-      price: Number(inputPrice.current?.value),
-      category: inputCategory.current?.value,
+      name,
+      price,
+      category,
       status: "active",
     };
 
