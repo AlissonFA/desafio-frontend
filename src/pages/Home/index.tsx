@@ -1,21 +1,23 @@
+import { useEffect, useState } from "react";
 import "./styles.scss";
 import Trash from "../../assets/icons/trash.svg";
 
 function Home() {
-  const products = [
-    {
-      id: "1",
-      name: "Teclado gamer",
-      price: 100,
-      category: "Eletrônicos",
-    },
-    {
-      id: "2",
-      name: "Mouse gamer",
-      price: 50,
-      category: "Eletrônicos",
-    },
-  ];
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    async function fetchProducts() {
+      const response = await fetch('http://localhost:3000/products')
+
+      const data = await response.json()
+
+      setProducts(data)
+    }
+
+    fetchProducts()
+  }, [])
+
+  console.log(products)
 
   return (
     <div className="container">
@@ -30,9 +32,15 @@ function Home() {
       {products.map((product) => (
         <div key={product.id} className="card">
           <div>
-            <p>Nome: {product.name}</p>
-            <p>Valor: {product.price}</p>
-            <p>Categoria: {product.category}</p>
+            <p>
+              Nome: <span>{product.name}</span>
+            </p>
+            <p>
+              Valor: <span>{product.price}</span>
+            </p>
+            <p>
+              Categoria: <span>{product.category}</span>
+            </p>
           </div>
 
           <button>
