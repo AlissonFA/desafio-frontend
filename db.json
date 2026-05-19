@@ -1,25 +1,11 @@
 {
   "products": [
     {
-      "id": "1",
-      "name": "Teclado Gamer",
-      "price": 100,
-      "category": "Eletrônicos",
-      "status": "active"
-    },
-    {
-      "id": "2",
-      "name": "Mouse Gamer",
-      "price": 50,
-      "category": "Eletrônicos",
-      "status": "active"
-    },
-    {
-      "id": "3",
       "name": "Headset RGB",
-      "price": 250,
+      "price": 249,
       "category": "Áudio",
-      "status": "inactive"
+      "status": "active",
+      "id": "3"
     },
     {
       "id": "4",

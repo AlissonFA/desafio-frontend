@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import "./styles.scss";
 import Trash from "../../assets/icons/trash.svg";
+import Edit from "../../assets/icons/edit.svg";
 
 type Product = {
   id: string;
@@ -32,7 +33,7 @@ function Home() {
     void fetchProducts();
   }, []);
 
-  // Cria um novo produto.
+  // Cria ou atualiza um novo produto.
   async function createProduct() {
     const newProduct = {
       name: inputName.current?.value,
@@ -41,14 +42,27 @@ function Home() {
       status: "active",
     };
 
-    // Envia o novo produto para a API.
-    await fetch("http://localhost:3000/products", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(newProduct),
-    });
+    if (editingProductId) {
+      // Atualiza o produto selecionado na API.
+      await fetch(`http://localhost:3000/products/${editingProductId}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(newProduct),
+      });
+
+      setEditingProductId(null);
+    } else {
+      // Envia o novo produto para a API.
+      await fetch("http://localhost:3000/products", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(newProduct),
+      });
+    }
 
     await fetchProducts();
 
@@ -63,7 +77,19 @@ function Home() {
       method: "DELETE",
     });
 
-    await fetchProducts()
+    await fetchProducts();
+  }
+
+  // Estado que armazena o ID do produto selecionado.
+  const [editingProductId, setEditingProductId] = useState<string | null>(null);
+
+  // Preenche o formulário com os dados do produto selecionado.
+  function selectProductToEdit(product: Product) {
+    inputName.current!.value = product.name;
+    inputPrice.current!.value = String(product.price);
+    inputCategory.current!.value = product.category;
+
+    setEditingProductId(product.id);
   }
 
   return (
@@ -89,7 +115,7 @@ function Home() {
           ref={inputCategory}
         />
         <button type="button" onClick={createProduct}>
-          Cadastrar
+          {editingProductId ? "Salvar edição" : "Cadastrar"}
         </button>
       </form>
 
@@ -107,9 +133,19 @@ function Home() {
             </p>
           </div>
 
-          <button type="button" onClick={() => deleteProduct(product.id)}>
-            <img src={Trash} alt="Excluir" />
-          </button>
+          <div className="buttons">
+            <div>
+              <button type="button" onClick={() => selectProductToEdit(product)}>
+                <img src={Edit} alt="Editar" />
+              </button>
+            </div>
+
+            <div>
+              <button type="button" onClick={() => deleteProduct(product.id)}>
+                <img src={Trash} alt="Excluir" />
+              </button>
+            </div>
+          </div>
         </div>
       ))}
     </div>
