@@ -1,0 +1,46 @@
+.container form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1.875rem;
+  padding: 1.875rem;
+  border-radius: 0.625rem;
+
+  background-color: #2e2d4e;
+
+  max-width: 50%;
+  width: 25rem;
+
+  margin-bottom: 1.25rem;
+
+  & h1 {
+    color: #ffff;
+    font-size: 2rem;
+  }
+
+  & input {
+    border: 1px solid #48456c;
+    border-radius: 1.875rem;
+    height: 2.5rem;
+    background-color: #363653;
+    color: #ffff;
+    font-size: 1rem;
+    padding: 0.625rem;
+    outline: none;
+  }
+
+  & button {
+    border-radius: 1.875rem;
+    background-color: #8b8ae1;
+    height: 2.5rem;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    color: #ffff;
+    font-size: 1rem;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
