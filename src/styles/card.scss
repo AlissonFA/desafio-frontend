@@ -1,0 +1,33 @@
+.card {
+  display: flex;
+  justify-content: space-between;
+  background-color: #2e2d4e;
+  margin: 0.625rem;
+  padding: 0.625rem;
+  width: 25rem;
+  border-radius: 0.625rem;
+
+  & p {
+    color: #ffff;
+    font-weight: 700;
+  }
+
+  & span {
+    font-weight: normal;
+  }
+
+  & button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+
+    & img {
+      width: 1.625rem;
+      height: 1.625rem;
+    }
+
+    &:hover {
+      opacity: 0.5;
+    }
+  }
+}
